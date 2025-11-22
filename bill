@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabco - Bill Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .slogan {
+            font-size: 14px;
+            color: #3498db;
+            font-style: italic;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .bill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .company-info h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .bill-details {
+            text-align: right;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .items-table th,
+        .items-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .items-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .add-item-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .add-item-btn:hover {
+            background: #0056b3;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .totals {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .btn-print {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #218838;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #545b62;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .container, .container * {
+                visibility: visible;
+            }
+            .container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                box-shadow: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo">FABCO</div>
+            <div class="tagline">DOOR • WINDOW • KITCHEN</div>
+            <div class="slogan">CONSTRUCT YOUR DREAMS WITH ALUMINIUM & STEEL</div>
+        </div>
+        
+        <h1>BILL</h1>
+        
+        <div class="bill-header">
+            <div class="company-info">
+                <h2>FABCO AGENCIES</h2>
+                <p>123 Business Street</p>
+                <p>MALAPPURAM, INDIA 676505</p>
+                <p>Phone: +91 9447197306</p>
+                <p>Email: nishadali306@gmail.com</p>
+            </div>
+            <div class="bill-details">
+                <div class="form-group">
+                    <label for="billNumber">Bill Number:</label>
+                    <input type="text" id="billNumber" value="BL-001">
+                </div>
+                <div class="form-group">
+                    <label for="billDate">Date:</label>
+                    <input type="date" id="billDate">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName" placeholder="Enter customer name">
+        </div>
+
+        <div class="form-group">
+            <label for="customerAddress">Customer Address:</label>
+            <textarea id="customerAddress" rows="3" placeholder="Enter customer address"></textarea>
+        </div>
+
+        <h3>Items</h3>
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th width="5%">#</th>
+                    <th width="40%">Item Description</th>
+                    <th width="15%">Quantity</th>
+                    <th width="20%">Price (₹)</th>
+                    <th width="15%">Amount (₹)</th>
+                    <th width="5%">Action</th>
+                </tr>
+            </thead>
+            <tbody id="itemsTableBody">
+                <tr>
+                    <td>1</td>
+                    <td><input type="text" class="item-desc" placeholder="Item description"></td>
+                    <td><input type="number" class="item-qty" value="1" min="1"></td>
+                    <td><input type="number" class="item-price" value="0" min="0" step="0.01"></td>
+                    <td class="item-amount">0.00</td>
+                    <td><button class="delete-btn no-print" onclick="deleteItem(this)">×</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="add-item-btn no-print" onclick="addItem()">+ Add Item</button>
+
+        <div class="totals">
+            <div class="subtotal">
+                <strong>Subtotal: ₹<span id="subtotal">0.00</span></strong>
+            </div>
+            <div class="tax">
+                GST (18%): ₹<span id="taxAmount">0.00</span>
+            </div>
+            <div class="total-amount">
+                Total: ₹<span id="totalAmount">0.00</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes:</label>
+            <textarea id="notes" rows="3" placeholder="Additional notes..."></textarea>
+        </div>
+
+        <div class="actions no-print">
+            <button class="btn btn-reset" onclick="resetBill()">Reset Bill</button>
+            <button class="btn btn-print" onclick="printBill()">Print Bill</button>
+        </div>
+    </div>
+
+    <script>
+        let itemCount = 1;
+
+        function addItem() {
+            itemCount++;
+            const tableBody = document.getElementById('itemsTableBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td>${itemCount}</td>
+                <td><input type="text" class="item-desc" placeholder="Item description"></td>
+                <td><input type="number" class="item-qty" value="1" min="1"></td>
+                <td><input type="number" class="item-price" value="0" min="0" step="0.01"></td>
+                <td class="item-amount">0.00</td>
+                <td><button class="delete-btn no-print" onclick="deleteItem(this)">×</button></td>
+            `;
+            tableBody.appendChild(newRow);
+            
+            // Add event listeners to new inputs
+            const inputs = newRow.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateTotals);
+            });
+            
+            calculateTotals();
+        }
+
+        function deleteItem(button) {
+            const row = button.closest('tr');
+            if (document.querySelectorAll('#itemsTableBody tr').length > 1) {
+                row.remove();
+                renumberItems();
+                calculateTotals();
+            } else {
+                alert('At least one item is required!');
+            }
+        }
+
+        function renumberItems() {
+            const rows = document.querySelectorAll('#itemsTableBody tr');
+            rows.forEach((row, index) => {
+                row.cells[0].textContent = index + 1;
+            });
+            itemCount = rows.length;
+        }
+
+        function calculateTotals() {
+            let subtotal = 0;
+            const rows = document.querySelectorAll('#itemsTableBody tr');
+            
+            rows.forEach(row => {
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                const amount = qty * price;
+                
+                row.querySelector('.item-amount').textContent = amount.toFixed(2);
+                subtotal += amount;
+            });
+
+            const taxRate = 0.18; // 18% GST (common in India)
+            const taxAmount = subtotal * taxRate;
+            const totalAmount = subtotal + taxAmount;
+
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('taxAmount').textContent = taxAmount.toFixed(2);
+            document.getElementById('totalAmount').textContent = totalAmount.toFixed(2);
+        }
+
+        function printBill() {
+            // Validate required fields
+            const customerName = document.getElementById('customerName').value;
+            if (!customerName) {
+                alert('Please enter customer name!');
+                return;
+            }
+
+            // Replace inputs with text for printing
+            document.querySelectorAll('input, textarea').forEach(element => {
+                const value = element.value;
+                const textNode = document.createTextNode(value);
+                element.parentNode.replaceChild(textNode, element);
+            });
+
+            // Remove action buttons and delete buttons
+            document.querySelectorAll('.no-print').forEach(element => {
+                element.style.display = 'none';
+            });
+
+            window.print();
+
+            // Reload page to restore functionality
+            setTimeout(() => {
+                location.reload();
+            }, 500);
+        }
+
+        function resetBill() {
+            if (confirm('Are you sure you want to reset the bill? All data will be lost.')) {
+                location.reload();
+            }
+        }
+
+        // Add event listeners to existing inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateTotals);
+            });
+            
+            // Set today's date as default
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('billDate').value = formattedDate;
+            
+            calculateTotals();
+        });
+    </script>
+</body>
+</html>
